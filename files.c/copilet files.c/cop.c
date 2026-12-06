@@ -1,0 +1,84 @@
+#include<stdio.h>
+////Functions + Arrays + File Handling///////////
+//  int findmax(){
+//     int arr[5],i,max;
+
+//     printf("enter the numbers of array:");
+//     for(i=0;i<5;i++){
+//         scanf("%d",&arr[i]);
+//     }
+//     max=arr[0];
+//     for(i=0;i<5;i++){
+//         if(max<arr[i]){
+//             max=arr[i];
+//         }
+
+
+//     }
+//     printf("largest number:%d",max);
+//     FILE *fp =fopen ("array.txt","w");
+    
+//     for(i=0;i<5;i++){
+//         fprintf(fp,"array elements:%d\n",arr[i]);
+//     }
+//     fprintf(fp,"largest number:%d",max);
+//     fclose(fp);
+
+
+//     return 0;
+// }
+//     int main(){
+//         findmax();
+//     }
+///////Functions + Loops + File Handling////////////
+// void even (){
+//     int n,i,count=0;
+//     printf("Enter the value of n: ");
+//     scanf("%d",&n);
+//     for(i=1;i<=n;i++){
+//         if(i%2==0){
+//             count++;
+//         }
+//     }
+//     FILE  *fp=fopen("array.txt","w");
+//     fprintf(fp,"no of even numbers:%d",count);
+//     fclose(fp);
+    
+
+// }
+// void main(){
+//     even();
+// }
+
+struct student {
+  
+    char name[20];
+    int  age ;
+};
+
+int main() {
+    struct student s1 = {"John", 20};
+    // Separate struct to verify the read works
+
+    FILE *fp = fopen("array.txt", "w");
+    if (fp == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+
+    fwrite(&s1, sizeof(struct student), 1, fp);
+
+    // Move the file pointer back to the beginning before reading
+    rewind(fp);
+
+    if (fwrite(&s1, sizeof(struct student), 1, fp) == 1) {
+       
+        printf("Name: %s\n", s1.name);
+        printf("Age: %d\n", s1.age);
+    } else {
+        printf("Error reading from file!\n");
+    }
+
+    fclose(fp);
+    return 0;
+}
