@@ -1,0 +1,4 @@
+no of students passed:8
+no of students failed:2
+higest marks:91
+average marks :61.30
