@@ -98,41 +98,117 @@
 //     fclose(fp);
 //     return 0;
 // }
+ 
+// int main(){
+//     int number,passed=0 ,failed=0,arr[10],max,sum=0,j=0,i;
+//     float average;
+//     FILE *fp=fopen("Marks.txt","r");
+//     while((fscanf(fp,"%d",&number)==1)){
+//         if(number>= 40){
+//             passed++;
 
-int main(){
-    int number,passed=0 ,failed=0,arr[10],max,sum=0,j=0,i;
-    float average;
-    FILE *fp=fopen("Marks.txt","r");
-    while((fscanf(fp,"%d",&number)==1)){
-        if(number>= 40){
-            passed++;
-
-        }
-        else{
-            failed++;
-        }
+//         }
+//         else{
+//             failed++;
+//         }
         
-           arr[j]=number;
-           j++;
-    }
-        max=arr[0];
-       for(i=0;i<10;i++){
-        if(max<arr[i]){
-            max=arr[i];
-        }
-    }
-    for(i=0;i<10;i++){
-        sum=sum+arr[i];
-    }
-    average=sum/10.0;
+//            arr[j]=number;
+//            j++;
+//     }
+//         max=arr[0];
+//        for(i=0;i<10;i++){
+//         if(max<arr[i]){
+//             max=arr[i];
+//         }
+//     }
+//     for(i=0;i<10;i++){
+//         sum=sum+arr[i];
+//     }
+//     average=sum/10.0;
      
-    fclose(fp);
-    FILE *fp1=fopen("result.txt","w");
-    fprintf(fp1,"no of students passed:%d\n",passed);
-    fprintf(fp1,"no of students failed:%d\n",failed);
-    fprintf(fp1,"higest marks:%d\n",max);
-    fprintf(fp1,"average marks :%.2f\n",average);
-    fclose(fp1);
-    return 0;
+//     fclose(fp);
+//     FILE *fp1=fopen("result.txt","w");
+//     fprintf(fp1,"no of students passed:%d\n",passed);
+//     fprintf(fp1,"no of students failed:%d\n",failed);
+//     fprintf(fp1,"higest marks:%d\n",max);
+//     fprintf(fp1,"average marks :%.2f\n",average);
+//     fclose(fp1);
+//     return 0;
 
+// }
+///mini ATM/////
+    int balance=0;
+
+void  Deposit(){
+  
+
+    int depositamount;
+    
+    printf("Enter deposite amount:");
+
+   if( scanf("%d",&depositamount)==1&&depositamount>0){
+    balance+=depositamount;
+   }
+   else{
+    printf("Invalid amount");
+   }
+}void  withdraw(){
+    
+    int withdrawamount;
+    printf("Enter withdraw amount:");
+    if(balance==0){
+        printf("you can not withdraw your balance is zero");
+        return;
+    }
+    
+    else if(scanf("%d",&withdrawamount)==1&&balance>0&&withdrawamount<=balance){
+        balance-=withdrawamount;
+
+    }
+    else {
+        printf("unsufficent balance");
+    }
+}
+void Balance(){
+    
+    printf("%d",balance);
+    FILE *fp=fopen("bank.txt","w");
+    fprintf(fp,"balance:%d",balance);
+    fclose(fp);
+
+}
+int Exit(void){
+    return 0;
+}
+int  main(){
+     int choice; 
+    do{
+    
+     printf("\n1.Deposit");
+    printf("\n2.Withdraw");
+    printf("\n3.Balance");
+    printf("\n4.Exit");
+    printf("\nEnter choice: ");
+   
+    scanf("%d",&choice);
+        switch(choice){
+        case 1:
+               Deposit();
+               break;
+        case 2:
+              withdraw();
+              break;
+        case 3:
+              Balance();
+              break;  
+        case 4:
+             Exit();
+             return 0;
+            
+        default:
+               printf("invalid");
+        }    
+
+}
+while(choice!=0);
 }
