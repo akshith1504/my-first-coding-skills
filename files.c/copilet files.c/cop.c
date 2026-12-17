@@ -137,78 +137,78 @@
 
 // }
 ///mini ATM/////
-    int balance=0;
+//     int balance=0;
 
-void  Deposit(){
+// void  Deposit(){
   
 
-    int depositamount;
+//     int depositamount;
     
-    printf("Enter deposite amount:");
+//     printf("Enter deposite amount:");
 
-   if( scanf("%d",&depositamount)==1&&depositamount>0){
-    balance+=depositamount;
-   }
-   else{
-    printf("Invalid amount");
-   }
-}void  withdraw(){
+//    if( scanf("%d",&depositamount)==1&&depositamount>0){
+//     balance+=depositamount;
+//    }
+//    else{
+//     printf("Invalid amount");
+//    }
+// }void  withdraw(){
     
-    int withdrawamount;
-    printf("Enter withdraw amount:");
-    if(balance==0){
-        printf("you can not withdraw your balance is zero");
-        return;
-    }
+//     int withdrawamount;
+//     printf("Enter withdraw amount:");
+//     if(balance==0){
+//         printf("you can not withdraw your balance is zero");
+//         return;
+//     }
     
-    else if(scanf("%d",&withdrawamount)==1&&balance>0&&withdrawamount<=balance){
-        balance-=withdrawamount;
+//     else if(scanf("%d",&withdrawamount)==1&&balance>0&&withdrawamount<=balance){
+//         balance-=withdrawamount;
 
-    }
-    else {
-        printf("unsufficent balance");
-    }
-}
-void Balance(){
+//     }
+//     else {
+//         printf("unsufficent balance");
+//     }
+// }
+// void Balance(){
     
-    printf("%d",balance);
-    FILE *fp=fopen("bank.txt","w");
-    fprintf(fp,"balance:%d",balance);
-    fclose(fp);
+//     printf("%d",balance);
+//     FILE *fp=fopen("bank.txt","w");
+//     fprintf(fp,"balance:%d",balance);
+//     fclose(fp);
 
-}
-int Exit(void){
-    return 0;
-}
-int  main(){
-     int choice; 
-    do{
+// }
+// int Exit(void){
+//     return 0;
+// }
+// int  main(){
+//      int choice; 
+//     do{
     
-     printf("\n1.Deposit");
-    printf("\n2.Withdraw");
-    printf("\n3.Balance");
-    printf("\n4.Exit");
-    printf("\nEnter choice: ");
+//      printf("\n1.Deposit");
+//     printf("\n2.Withdraw");
+//     printf("\n3.Balance");
+//     printf("\n4.Exit");
+//     printf("\nEnter choice: ");
    
-    scanf("%d",&choice);
-        switch(choice){
-        case 1:
-               Deposit();
-               break;
-        case 2:
-              withdraw();
-              break;
-        case 3:
-              Balance();
-              break;  
-        case 4:
-             Exit();
-             return 0;
+//     scanf("%d",&choice);
+//         switch(choice){
+//         case 1:
+//                Deposit();
+//                break;
+//         case 2:
+//               withdraw();
+//               break;
+//         case 3:
+//               Balance();
+//               break;  
+//         case 4:
+//              Exit();
+//              return 0;
             
-        default:
-               printf("invalid");
-        }    
+//         default:
+//                printf("invalid");
+//         }    
 
-}
-while(choice!=0);
-}
+// }
+// while(choice!=0);
+// }

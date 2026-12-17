@@ -344,7 +344,7 @@
 //     fputs(" C Programming  language",fp);
 //     fclose(fp);
 //     return 0;
-// }
+// }               
 
 // int main(){
 //     FILE *fp=fopen("seek_end.txt","w+");
